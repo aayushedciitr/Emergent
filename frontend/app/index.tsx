@@ -1,10 +1,11 @@
 import React, { useEffect } from 'react';
-import { View, Text, StyleSheet, TouchableOpacity, Image } from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { useRouter } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useAuth } from '../contexts/AuthContext';
 import { colors } from '../utils/colors';
 import { Ionicons } from '@expo/vector-icons';
+import PaylessLogo from '../components/PaylessLogo';
 
 export default function WelcomeScreen() {
   const router = useRouter();
@@ -27,17 +28,9 @@ export default function WelcomeScreen() {
   return (
     <View style={styles.container}>
       <View style={styles.content}>
-        <View style={styles.iconContainer}>
-          <LinearGradient
-            colors={colors.gradient1}
-            style={styles.iconGradient}
-          >
-            <Ionicons name="pricetag" size={60} color="white" />
-          </LinearGradient>
-        </View>
+        <PaylessLogo size="large" showText={true} />
         
-        <Text style={styles.title}>Student Discounts</Text>
-        <Text style={styles.subtitle}>Exclusive deals for students only</Text>
+        <Text style={styles.subtitle}>Exclusive student discounts at your fingertips</Text>
         
         <View style={styles.features}>
           <View style={styles.feature}>
@@ -94,28 +87,13 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
-  iconContainer: {
-    marginBottom: 32,
-  },
-  iconGradient: {
-    width: 120,
-    height: 120,
-    borderRadius: 60,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  title: {
-    fontSize: 36,
-    fontWeight: 'bold',
-    color: colors.text,
-    marginBottom: 8,
-    textAlign: 'center',
-  },
   subtitle: {
     fontSize: 16,
     color: colors.textSecondary,
     textAlign: 'center',
+    marginTop: 24,
     marginBottom: 48,
+    paddingHorizontal: 32,
   },
   features: {
     width: '100%',
