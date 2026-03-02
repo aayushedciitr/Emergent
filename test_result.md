@@ -264,27 +264,33 @@ backend:
 frontend:
   - task: "Authentication screens (Login/Register)"
     implemented: true
-    working: "NA"
+    working: false
     file: "/app/frontend/app/(auth)/*.tsx"
-    stuck_count: 0
+    stuck_count: 1
     priority: "high"
     needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Created CRED-inspired login and register screens with gradient backgrounds, JWT and Google OAuth support"
+      - working: false
+        agent: "testing"
+        comment: "CRITICAL ISSUE: Frontend app not served correctly at public URL. https://payless.preview.emergentagent.com shows 'Sandbox Payment Gateway' instead of Payless app. Local app works correctly on localhost:3001 with proper UI/forms, but API calls fail with 404 to https://payless.preview.emergentagent.com/api/auth/register. Frontend-backend URL routing is broken."
 
   - task: "Student verification screen"
     implemented: true
-    working: "NA"
+    working: false
     file: "/app/frontend/app/(auth)/student-verification.tsx"
-    stuck_count: 0
+    stuck_count: 1
     priority: "high"
     needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Created verification screen with image picker for student ID and .edu email input"
+      - working: false
+        agent: "testing"
+        comment: "Cannot test - dependent on authentication flow which is blocked by URL routing issue. Frontend app not accessible at public URL."
 
   - task: "Home screen with discount feed"
     implemented: true
@@ -366,21 +372,19 @@ metadata:
 
 test_plan:
   current_focus:
-    - "MongoDB models and mock data initialization"
-    - "JWT Authentication (register/login)"
-    - "Google OAuth Authentication"
-    - "Student verification endpoint"
-    - "Discount listing and filtering"
-    - "User favorites management"
-    - "Daily check-in gamification"
-    - "Points system (view/use offers)"
-    - "Get current user endpoint"
-  stuck_tasks: []
-  test_all: true
-  test_priority: "high_first"
+    - "Frontend URL routing and deployment fix"
+    - "Authentication screens (Login/Register)"
+    - "Student verification screen"
+  stuck_tasks: 
+    - "Authentication screens (Login/Register)"
+    - "Student verification screen"
+  test_all: false
+  test_priority: "stuck_first"
 
 agent_communication:
   - agent: "main"
     message: "Initial implementation complete. All backend endpoints implemented with MongoDB models. Frontend has CRED-inspired UI with all screens. Ready for backend API testing. Mock data includes 18 discounts across 6 categories. Please test all authentication flows (JWT + OAuth), gamification endpoints, and CRUD operations."
   - agent: "testing"
     message: "Critical auth endpoints verification completed successfully. Tested POST /api/auth/register, POST /api/auth/login, and GET /api/discounts - all working perfectly. Created test user e2etest@test.com and validated JWT authentication flow. Retrieved 18 mock discounts across 6 categories as expected. Note: External URL routing needs attention (returns 'Hello World' instead of routing to FastAPI), but all backend functionality is solid."
+  - agent: "testing"
+    message: "CRITICAL DEPLOYMENT ISSUE FOUND: Frontend app not served at public URL https://payless.preview.emergentagent.com - shows 'Sandbox Payment Gateway' instead of Payless app. App works perfectly on localhost:3001 with proper UI, forms, and navigation, but API calls fail (404 errors to /api/auth/register). This is a routing/deployment configuration issue where the Expo app is not properly served at the public URL. ALL FRONTEND TESTING IS BLOCKED until deployment is fixed."
