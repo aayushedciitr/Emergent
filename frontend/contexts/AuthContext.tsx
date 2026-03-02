@@ -1,0 +1,150 @@
+import React, { createContext, useState, useEffect, useContext, ReactNode } from 'react';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import axios from 'axios';
+import Constants from 'expo-constants';
+
+const BACKEND_URL = Constants.expoConfig?.extra?.EXPO_PUBLIC_BACKEND_URL || process.env.EXPO_PUBLIC_BACKEND_URL;
+
+interface User {
+  user_id: string;
+  email: string;
+  name: string;
+  picture?: string;
+  points: number;
+  daily_check_in_streak: number;
+  verified: boolean;
+  student_id_image?: string;
+  edu_email?: string;
+}
+
+interface AuthContextType {
+  user: User | null;
+  token: string | null;
+  isLoading: boolean;
+  login: (email: string, password: string) => Promise<void>;
+  register: (email: string, password: string, name: string) => Promise<void>;
+  logout: () => Promise<void>;
+  updateUser: (updates: Partial<User>) => void;
+  refreshUser: () => Promise<void>;
+}
+
+const AuthContext = createContext<AuthContextType | undefined>(undefined);
+
+export const AuthProvider = ({ children }: { children: ReactNode }) => {
+  const [user, setUser] = useState<User | null>(null);
+  const [token, setToken] = useState<string | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    loadStoredAuth();
+  }, []);
+
+  const loadStoredAuth = async () => {
+    try {
+      const storedToken = await AsyncStorage.getItem('auth_token');
+      const storedUser = await AsyncStorage.getItem('user');
+      
+      if (storedToken && storedUser) {
+        setToken(storedToken);
+        setUser(JSON.parse(storedUser));
+        
+        // Refresh user data
+        try {
+          const response = await axios.get(`${BACKEND_URL}/api/auth/me`, {
+            headers: { Authorization: `Bearer ${storedToken}` }
+          });
+          setUser(response.data);
+          await AsyncStorage.setItem('user', JSON.stringify(response.data));
+        } catch (error) {
+          // Token might be expired
+          await logout();
+        }
+      }
+    } catch (error) {
+      console.error('Failed to load auth:', error);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const login = async (email: string, password: string) => {
+    const response = await axios.post(`${BACKEND_URL}/api/auth/login`, {
+      email,
+      password
+    });
+    
+    setToken(response.data.token);
+    setUser(response.data.user);
+    
+    await AsyncStorage.setItem('auth_token', response.data.token);
+    await AsyncStorage.setItem('user', JSON.stringify(response.data.user));
+  };
+
+  const register = async (email: string, password: string, name: string) => {
+    const response = await axios.post(`${BACKEND_URL}/api/auth/register`, {
+      email,
+      password,
+      name
+    });
+    
+    setToken(response.data.token);
+    setUser(response.data.user);
+    
+    await AsyncStorage.setItem('auth_token', response.data.token);
+    await AsyncStorage.setItem('user', JSON.stringify(response.data.user));
+  };
+
+  const logout = async () => {
+    if (token) {
+      try {
+        await axios.post(`${BACKEND_URL}/api/auth/logout`, {}, {
+          headers: { Authorization: `Bearer ${token}` }
+        });
+      } catch (error) {
+        console.error('Logout error:', error);
+      }
+    }
+    
+    setUser(null);
+    setToken(null);
+    
+    await AsyncStorage.removeItem('auth_token');
+    await AsyncStorage.removeItem('user');
+  };
+
+  const updateUser = (updates: Partial<User>) => {
+    if (user) {
+      const updatedUser = { ...user, ...updates };
+      setUser(updatedUser);
+      AsyncStorage.setItem('user', JSON.stringify(updatedUser));
+    }
+  };
+
+  const refreshUser = async () => {
+    if (token) {
+      try {
+        const response = await axios.get(`${BACKEND_URL}/api/auth/me`, {
+          headers: { Authorization: `Bearer ${token}` }
+        });
+        setUser(response.data);
+        await AsyncStorage.setItem('user', JSON.stringify(response.data));
+      } catch (error) {
+        console.error('Failed to refresh user:', error);
+      }
+    }
+  };
+
+  return (
+    <AuthContext.Provider value={{ user, token, isLoading, login, register, logout, updateUser, refreshUser }}>
+      {children}
+    </AuthContext.Provider>
+  );
+};
+
+export const useAuth = () => {
+  const context = useContext(AuthContext);
+  if (context === undefined) {
+    throw new Error('useAuth must be used within an AuthProvider');
+  }
+  return context;
+};

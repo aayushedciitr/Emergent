@@ -1,0 +1,121 @@
+[
+  {
+    "test": "Basic Connectivity",
+    "success": true,
+    "message": "API accessible: Student Discount API",
+    "details": null,
+    "timestamp": "2026-03-02T19:50:34.482190"
+  },
+  {
+    "test": "User Registration",
+    "success": true,
+    "message": "User registered successfully: Test Student",
+    "details": null,
+    "timestamp": "2026-03-02T19:50:34.951881"
+  },
+  {
+    "test": "User Login",
+    "success": true,
+    "message": "Login successful for: Test Student",
+    "details": null,
+    "timestamp": "2026-03-02T19:50:35.382834"
+  },
+  {
+    "test": "Get Current User",
+    "success": true,
+    "message": "User retrieved: Test Student",
+    "details": null,
+    "timestamp": "2026-03-02T19:50:35.456541"
+  },
+  {
+    "test": "Student Verification",
+    "success": true,
+    "message": "Verification successful, earned 50 points",
+    "details": null,
+    "timestamp": "2026-03-02T19:50:35.548479"
+  },
+  {
+    "test": "Get All Discounts",
+    "success": true,
+    "message": "Retrieved 18 discounts",
+    "details": null,
+    "timestamp": "2026-03-02T19:50:35.608504"
+  },
+  {
+    "test": "Filter by Category",
+    "success": true,
+    "message": "Found 4 Tech & Software discounts",
+    "details": null,
+    "timestamp": "2026-03-02T19:50:35.669821"
+  },
+  {
+    "test": "Search Discounts",
+    "success": true,
+    "message": "Found Spotify discount in 1 results",
+    "details": null,
+    "timestamp": "2026-03-02T19:50:35.751813"
+  },
+  {
+    "test": "Get Categories",
+    "success": true,
+    "message": "Retrieved 6 categories",
+    "details": null,
+    "timestamp": "2026-03-02T19:50:35.846335"
+  },
+  {
+    "test": "Get Single Discount",
+    "success": true,
+    "message": "Retrieved discount: Adobe Creative Cloud",
+    "details": null,
+    "timestamp": "2026-03-02T19:50:35.917982"
+  },
+  {
+    "test": "Get User Favorites",
+    "success": true,
+    "message": "Retrieved 0 favorites",
+    "details": null,
+    "timestamp": "2026-03-02T19:50:35.996378"
+  },
+  {
+    "test": "Add to Favorites",
+    "success": true,
+    "message": "Added to favorites",
+    "details": null,
+    "timestamp": "2026-03-02T19:50:36.102516"
+  },
+  {
+    "test": "Remove from Favorites",
+    "success": true,
+    "message": "Removed from favorites",
+    "details": null,
+    "timestamp": "2026-03-02T19:50:36.195194"
+  },
+  {
+    "test": "Daily Check-in",
+    "success": true,
+    "message": "Check-in successful: 10 points, streak: 1",
+    "details": null,
+    "timestamp": "2026-03-02T19:50:36.302360"
+  },
+  {
+    "test": "View Offer",
+    "success": true,
+    "message": "Offer viewed: 1 point earned",
+    "details": null,
+    "timestamp": "2026-03-02T19:50:36.381881"
+  },
+  {
+    "test": "Use Offer",
+    "success": true,
+    "message": "Offer used: 10 points earned",
+    "details": null,
+    "timestamp": "2026-03-02T19:50:36.478023"
+  },
+  {
+    "test": "Leaderboard",
+    "success": true,
+    "message": "Retrieved leaderboard with 1 users",
+    "details": null,
+    "timestamp": "2026-03-02T19:50:36.549357"
+  }
+]
