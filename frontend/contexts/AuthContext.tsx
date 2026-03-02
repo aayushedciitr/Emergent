@@ -41,6 +41,13 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
   const loadStoredAuth = async () => {
     try {
+      // Check if AsyncStorage is available
+      if (!AsyncStorage || !AsyncStorage.getItem) {
+        console.log('AsyncStorage not available, skipping stored auth');
+        setIsLoading(false);
+        return;
+      }
+
       const storedToken = await AsyncStorage.getItem('auth_token');
       const storedUser = await AsyncStorage.getItem('user');
       
@@ -61,7 +68,8 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         }
       }
     } catch (error) {
-      console.error('Failed to load auth:', error);
+      console.log('Failed to load auth (continuing anyway):', error);
+      // Don't block app loading if storage fails
     } finally {
       setIsLoading(false);
     }
@@ -76,8 +84,14 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     setToken(response.data.token);
     setUser(response.data.user);
     
-    await AsyncStorage.setItem('auth_token', response.data.token);
-    await AsyncStorage.setItem('user', JSON.stringify(response.data.user));
+    try {
+      if (AsyncStorage && AsyncStorage.setItem) {
+        await AsyncStorage.setItem('auth_token', response.data.token);
+        await AsyncStorage.setItem('user', JSON.stringify(response.data.user));
+      }
+    } catch (error) {
+      console.log('Could not save to storage:', error);
+    }
   };
 
   const register = async (email: string, password: string, name: string) => {
@@ -90,8 +104,14 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     setToken(response.data.token);
     setUser(response.data.user);
     
-    await AsyncStorage.setItem('auth_token', response.data.token);
-    await AsyncStorage.setItem('user', JSON.stringify(response.data.user));
+    try {
+      if (AsyncStorage && AsyncStorage.setItem) {
+        await AsyncStorage.setItem('auth_token', response.data.token);
+        await AsyncStorage.setItem('user', JSON.stringify(response.data.user));
+      }
+    } catch (error) {
+      console.log('Could not save to storage:', error);
+    }
   };
 
   const logout = async () => {
@@ -108,15 +128,27 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     setUser(null);
     setToken(null);
     
-    await AsyncStorage.removeItem('auth_token');
-    await AsyncStorage.removeItem('user');
+    try {
+      if (AsyncStorage && AsyncStorage.removeItem) {
+        await AsyncStorage.removeItem('auth_token');
+        await AsyncStorage.removeItem('user');
+      }
+    } catch (error) {
+      console.log('Could not clear storage:', error);
+    }
   };
 
   const updateUser = (updates: Partial<User>) => {
     if (user) {
       const updatedUser = { ...user, ...updates };
       setUser(updatedUser);
-      AsyncStorage.setItem('user', JSON.stringify(updatedUser));
+      try {
+        if (AsyncStorage && AsyncStorage.setItem) {
+          AsyncStorage.setItem('user', JSON.stringify(updatedUser));
+        }
+      } catch (error) {
+        console.log('Could not update storage:', error);
+      }
     }
   };
 
@@ -127,7 +159,13 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
           headers: { Authorization: `Bearer ${token}` }
         });
         setUser(response.data);
-        await AsyncStorage.setItem('user', JSON.stringify(response.data));
+        try {
+          if (AsyncStorage && AsyncStorage.setItem) {
+            await AsyncStorage.setItem('user', JSON.stringify(response.data));
+          }
+        } catch (error) {
+          console.log('Could not save to storage:', error);
+        }
       } catch (error) {
         console.error('Failed to refresh user:', error);
       }
