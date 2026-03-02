@@ -1,521 +1,188 @@
 #!/usr/bin/env python3
 """
-Backend API Testing for Student Discount App
-Tests all authentication, discount, favorites, and gamification endpoints
+Backend API Test Script for Student Discount App
+Testing critical auth endpoints as requested.
 """
 
 import requests
 import json
-import base64
-import os
-from datetime import datetime
+import sys
+import uuid
 
-# Backend URL configuration
-BACKEND_URL = "https://edu-rewards-store.preview.emergentagent.com/api"
+# Backend URL - use internal URL since external might not be accessible from container
+BACKEND_URL = "http://localhost:8001/api"
 
-class StudentDiscountAPITester:
-    def __init__(self):
-        self.base_url = BACKEND_URL
-        self.session = requests.Session()
-        self.test_user = None
-        self.auth_token = None
-        self.test_discount_id = None
-        self.results = []
+def test_auth_endpoints():
+    """Test the critical auth endpoints"""
+    print("🧪 Testing Student Discount App Backend APIs")
+    print(f"🔗 Backend URL: {BACKEND_URL}")
+    print("=" * 50)
+    
+    results = {
+        "register": {"status": "FAIL", "details": ""},
+        "login": {"status": "FAIL", "details": ""},
+        "discounts": {"status": "FAIL", "details": ""}
+    }
+    
+    # Test user data
+    test_user = {
+        "email": "e2etest@test.com",
+        "password": "test123",
+        "name": "E2E Test User"
+    }
+    
+    print("1️⃣ Testing POST /api/auth/register")
+    print(f"   Creating user: {test_user['email']}")
+    
+    try:
+        register_response = requests.post(
+            f"{BACKEND_URL}/auth/register",
+            json=test_user,
+            timeout=10
+        )
         
-    def log_result(self, test_name, success, message, details=None):
-        """Log test results"""
-        result = {
-            "test": test_name,
-            "success": success,
-            "message": message,
-            "details": details,
-            "timestamp": datetime.now().isoformat()
-        }
-        self.results.append(result)
-        status = "✅ PASS" if success else "❌ FAIL"
-        print(f"{status}: {test_name} - {message}")
-        if details and not success:
-            print(f"    Details: {details}")
-    
-    def test_basic_connectivity(self):
-        """Test basic API connectivity"""
-        try:
-            response = self.session.get(f"{self.base_url}/")
-            if response.status_code == 200:
-                data = response.json()
-                self.log_result("Basic Connectivity", True, f"API accessible: {data.get('message', 'OK')}")
-                return True
-            else:
-                self.log_result("Basic Connectivity", False, f"HTTP {response.status_code}", response.text)
-                return False
-        except Exception as e:
-            self.log_result("Basic Connectivity", False, f"Connection failed: {str(e)}")
-            return False
-    
-    def test_register(self):
-        """Test user registration"""
-        try:
-            user_data = {
-                "email": "test.student@university.edu",
-                "password": "SecurePass123!",
-                "name": "Test Student"
-            }
-            
-            response = self.session.post(f"{self.base_url}/auth/register", json=user_data)
-            
-            if response.status_code == 200:
-                data = response.json()
-                self.test_user = data.get("user")
-                self.auth_token = data.get("token")
-                self.log_result("User Registration", True, f"User registered successfully: {self.test_user['name']}")
-                return True
-            else:
-                self.log_result("User Registration", False, f"HTTP {response.status_code}", response.text)
-                return False
-        except Exception as e:
-            self.log_result("User Registration", False, f"Registration failed: {str(e)}")
-            return False
-    
-    def test_login(self):
-        """Test user login"""
-        try:
-            credentials = {
-                "email": "test.student@university.edu",
-                "password": "SecurePass123!"
-            }
-            
-            response = self.session.post(f"{self.base_url}/auth/login", json=credentials)
-            
-            if response.status_code == 200:
-                data = response.json()
-                if not self.auth_token:  # Only update if we don't have token from register
-                    self.auth_token = data.get("token")
-                self.log_result("User Login", True, f"Login successful for: {data['user']['name']}")
-                return True
-            else:
-                self.log_result("User Login", False, f"HTTP {response.status_code}", response.text)
-                return False
-        except Exception as e:
-            self.log_result("User Login", False, f"Login failed: {str(e)}")
-            return False
-    
-    def test_get_current_user(self):
-        """Test getting current user with JWT token"""
-        if not self.auth_token:
-            self.log_result("Get Current User", False, "No auth token available")
-            return False
-            
-        try:
-            headers = {"Authorization": f"Bearer {self.auth_token}"}
-            response = self.session.get(f"{self.base_url}/auth/me", headers=headers)
-            
-            if response.status_code == 200:
-                user_data = response.json()
-                self.log_result("Get Current User", True, f"User retrieved: {user_data['name']}")
-                return True
-            else:
-                self.log_result("Get Current User", False, f"HTTP {response.status_code}", response.text)
-                return False
-        except Exception as e:
-            self.log_result("Get Current User", False, f"Request failed: {str(e)}")
-            return False
-    
-    def test_student_verification(self):
-        """Test student verification with base64 image and .edu email"""
-        if not self.auth_token:
-            self.log_result("Student Verification", False, "No auth token available")
-            return False
-            
-        try:
-            # Create a simple base64 encoded dummy image
-            dummy_image_data = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8/5+hHgAHggJ/PchI7wAAAABJRU5ErkJggg=="
-            
-            verification_data = {
-                "student_id_image": dummy_image_data,
-                "edu_email": "test.student@university.edu"
-            }
-            
-            headers = {"Authorization": f"Bearer {self.auth_token}"}
-            response = self.session.post(f"{self.base_url}/auth/verify-student", 
-                                       json=verification_data, headers=headers)
-            
-            if response.status_code == 200:
-                data = response.json()
-                points_earned = data.get("points_earned", 0)
-                self.log_result("Student Verification", True, f"Verification successful, earned {points_earned} points")
-                return True
-            else:
-                self.log_result("Student Verification", False, f"HTTP {response.status_code}", response.text)
-                return False
-        except Exception as e:
-            self.log_result("Student Verification", False, f"Verification failed: {str(e)}")
-            return False
-    
-    def test_get_all_discounts(self):
-        """Test getting all discounts"""
-        try:
-            response = self.session.get(f"{self.base_url}/discounts")
-            
-            if response.status_code == 200:
-                discounts = response.json()
-                if len(discounts) > 0:
-                    # Store first discount ID for later tests
-                    self.test_discount_id = discounts[0]['discount_id']
-                    self.log_result("Get All Discounts", True, f"Retrieved {len(discounts)} discounts")
-                    return True
-                else:
-                    self.log_result("Get All Discounts", False, "No discounts found")
-                    return False
-            else:
-                self.log_result("Get All Discounts", False, f"HTTP {response.status_code}", response.text)
-                return False
-        except Exception as e:
-            self.log_result("Get All Discounts", False, f"Request failed: {str(e)}")
-            return False
-    
-    def test_filter_discounts_by_category(self):
-        """Test filtering discounts by category"""
-        try:
-            response = self.session.get(f"{self.base_url}/discounts?category=Tech%20%26%20Software")
-            
-            if response.status_code == 200:
-                discounts = response.json()
-                # Verify all discounts belong to the category
-                tech_discounts = [d for d in discounts if d['category'] == 'Tech & Software']
-                if len(tech_discounts) == len(discounts) and len(discounts) > 0:
-                    self.log_result("Filter by Category", True, f"Found {len(discounts)} Tech & Software discounts")
-                    return True
-                else:
-                    self.log_result("Filter by Category", False, f"Category filtering failed: {len(tech_discounts)}/{len(discounts)}")
-                    return False
-            else:
-                self.log_result("Filter by Category", False, f"HTTP {response.status_code}", response.text)
-                return False
-        except Exception as e:
-            self.log_result("Filter by Category", False, f"Request failed: {str(e)}")
-            return False
-    
-    def test_search_discounts(self):
-        """Test search functionality"""
-        try:
-            response = self.session.get(f"{self.base_url}/discounts?search=spotify")
-            
-            if response.status_code == 200:
-                discounts = response.json()
-                # Check if any discount contains 'spotify' in brand name or description
-                spotify_found = any('spotify' in d['brand_name'].lower() or 
-                                  'spotify' in d['description'].lower() for d in discounts)
-                if spotify_found:
-                    self.log_result("Search Discounts", True, f"Found Spotify discount in {len(discounts)} results")
-                    return True
-                else:
-                    self.log_result("Search Discounts", False, "No Spotify discount found in search results")
-                    return False
-            else:
-                self.log_result("Search Discounts", False, f"HTTP {response.status_code}", response.text)
-                return False
-        except Exception as e:
-            self.log_result("Search Discounts", False, f"Request failed: {str(e)}")
-            return False
-    
-    def test_get_categories(self):
-        """Test getting all categories"""
-        try:
-            response = self.session.get(f"{self.base_url}/discounts/categories")
-            
-            if response.status_code == 200:
-                categories = response.json()
-                expected_categories = ["Tech & Software", "Fashion", "Electronics", "Food & Dining", "Education", "Travel"]
-                if len(categories) >= 6:  # Should have at least 6 categories
-                    self.log_result("Get Categories", True, f"Retrieved {len(categories)} categories")
-                    return True
-                else:
-                    self.log_result("Get Categories", False, f"Expected 6+ categories, got {len(categories)}")
-                    return False
-            else:
-                self.log_result("Get Categories", False, f"HTTP {response.status_code}", response.text)
-                return False
-        except Exception as e:
-            self.log_result("Get Categories", False, f"Request failed: {str(e)}")
-            return False
-    
-    def test_get_single_discount(self):
-        """Test getting single discount by ID"""
-        if not self.test_discount_id:
-            self.log_result("Get Single Discount", False, "No test discount ID available")
-            return False
-            
-        try:
-            response = self.session.get(f"{self.base_url}/discounts/{self.test_discount_id}")
-            
-            if response.status_code == 200:
-                discount = response.json()
-                if discount.get('discount_id') == self.test_discount_id:
-                    self.log_result("Get Single Discount", True, f"Retrieved discount: {discount['brand_name']}")
-                    return True
-                else:
-                    self.log_result("Get Single Discount", False, "Discount ID mismatch")
-                    return False
-            else:
-                self.log_result("Get Single Discount", False, f"HTTP {response.status_code}", response.text)
-                return False
-        except Exception as e:
-            self.log_result("Get Single Discount", False, f"Request failed: {str(e)}")
-            return False
-    
-    def test_get_user_favorites(self):
-        """Test getting user favorites (requires auth)"""
-        if not self.auth_token:
-            self.log_result("Get User Favorites", False, "No auth token available")
-            return False
-            
-        try:
-            headers = {"Authorization": f"Bearer {self.auth_token}"}
-            response = self.session.get(f"{self.base_url}/user/favorites", headers=headers)
-            
-            if response.status_code == 200:
-                favorites = response.json()
-                self.log_result("Get User Favorites", True, f"Retrieved {len(favorites)} favorites")
-                return True
-            else:
-                self.log_result("Get User Favorites", False, f"HTTP {response.status_code}", response.text)
-                return False
-        except Exception as e:
-            self.log_result("Get User Favorites", False, f"Request failed: {str(e)}")
-            return False
-    
-    def test_add_to_favorites(self):
-        """Test adding discount to favorites"""
-        if not self.auth_token or not self.test_discount_id:
-            self.log_result("Add to Favorites", False, "Missing auth token or discount ID")
-            return False
-            
-        try:
-            headers = {"Authorization": f"Bearer {self.auth_token}"}
-            response = self.session.post(f"{self.base_url}/user/favorites/{self.test_discount_id}", 
-                                       headers=headers)
-            
-            if response.status_code == 200:
-                data = response.json()
-                self.log_result("Add to Favorites", True, data.get("message", "Added successfully"))
-                return True
-            else:
-                self.log_result("Add to Favorites", False, f"HTTP {response.status_code}", response.text)
-                return False
-        except Exception as e:
-            self.log_result("Add to Favorites", False, f"Request failed: {str(e)}")
-            return False
-    
-    def test_remove_from_favorites(self):
-        """Test removing discount from favorites"""
-        if not self.auth_token or not self.test_discount_id:
-            self.log_result("Remove from Favorites", False, "Missing auth token or discount ID")
-            return False
-            
-        try:
-            headers = {"Authorization": f"Bearer {self.auth_token}"}
-            response = self.session.delete(f"{self.base_url}/user/favorites/{self.test_discount_id}", 
-                                         headers=headers)
-            
-            if response.status_code == 200:
-                data = response.json()
-                self.log_result("Remove from Favorites", True, data.get("message", "Removed successfully"))
-                return True
-            else:
-                self.log_result("Remove from Favorites", False, f"HTTP {response.status_code}", response.text)
-                return False
-        except Exception as e:
-            self.log_result("Remove from Favorites", False, f"Request failed: {str(e)}")
-            return False
-    
-    def test_daily_check_in(self):
-        """Test daily check-in (should give 10 points, track streaks)"""
-        if not self.auth_token:
-            self.log_result("Daily Check-in", False, "No auth token available")
-            return False
-            
-        try:
-            headers = {"Authorization": f"Bearer {self.auth_token}"}
-            response = self.session.post(f"{self.base_url}/gamification/check-in", headers=headers)
-            
-            if response.status_code == 200:
-                data = response.json()
-                points_earned = data.get("points_earned", 0)
-                streak = data.get("streak", 0)
-                if points_earned >= 10:  # Should be at least 10 points
-                    self.log_result("Daily Check-in", True, f"Check-in successful: {points_earned} points, streak: {streak}")
-                    return True
-                else:
-                    self.log_result("Daily Check-in", False, f"Expected 10+ points, got {points_earned}")
-                    return False
-            else:
-                self.log_result("Daily Check-in", False, f"HTTP {response.status_code}", response.text)
-                return False
-        except Exception as e:
-            self.log_result("Daily Check-in", False, f"Request failed: {str(e)}")
-            return False
-    
-    def test_view_offer(self):
-        """Test viewing offer (1 point)"""
-        if not self.auth_token or not self.test_discount_id:
-            self.log_result("View Offer", False, "Missing auth token or discount ID")
-            return False
-            
-        try:
-            headers = {"Authorization": f"Bearer {self.auth_token}"}
-            response = self.session.post(f"{self.base_url}/gamification/view-offer/{self.test_discount_id}", 
-                                       headers=headers)
-            
-            if response.status_code == 200:
-                data = response.json()
-                points_earned = data.get("points_earned", 0)
-                if points_earned == 1:
-                    self.log_result("View Offer", True, f"Offer viewed: {points_earned} point earned")
-                    return True
-                else:
-                    self.log_result("View Offer", True, f"Already viewed today: {points_earned} points")
-                    return True
-            else:
-                self.log_result("View Offer", False, f"HTTP {response.status_code}", response.text)
-                return False
-        except Exception as e:
-            self.log_result("View Offer", False, f"Request failed: {str(e)}")
-            return False
-    
-    def test_use_offer(self):
-        """Test using offer (discount-specific points)"""
-        if not self.auth_token or not self.test_discount_id:
-            self.log_result("Use Offer", False, "Missing auth token or discount ID")
-            return False
-            
-        try:
-            headers = {"Authorization": f"Bearer {self.auth_token}"}
-            response = self.session.post(f"{self.base_url}/gamification/use-offer/{self.test_discount_id}", 
-                                       headers=headers)
-            
-            if response.status_code == 200:
-                data = response.json()
-                points_earned = data.get("points_earned", 0)
-                if points_earned > 0:
-                    self.log_result("Use Offer", True, f"Offer used: {points_earned} points earned")
-                    return True
-                else:
-                    self.log_result("Use Offer", False, f"No points earned: {points_earned}")
-                    return False
-            else:
-                self.log_result("Use Offer", False, f"HTTP {response.status_code}", response.text)
-                return False
-        except Exception as e:
-            self.log_result("Use Offer", False, f"Request failed: {str(e)}")
-            return False
-    
-    def test_leaderboard(self):
-        """Test leaderboard"""
-        try:
-            response = self.session.get(f"{self.base_url}/gamification/leaderboard")
-            
-            if response.status_code == 200:
-                leaderboard = response.json()
-                if isinstance(leaderboard, list):
-                    self.log_result("Leaderboard", True, f"Retrieved leaderboard with {len(leaderboard)} users")
-                    return True
-                else:
-                    self.log_result("Leaderboard", False, "Leaderboard is not a list")
-                    return False
-            else:
-                self.log_result("Leaderboard", False, f"HTTP {response.status_code}", response.text)
-                return False
-        except Exception as e:
-            self.log_result("Leaderboard", False, f"Request failed: {str(e)}")
-            return False
-    
-    def run_all_tests(self):
-        """Run all tests in priority order"""
-        print(f"\n🚀 Starting Backend API Tests for Student Discount App")
-        print(f"Backend URL: {self.base_url}")
-        print("=" * 80)
+        print(f"   Status Code: {register_response.status_code}")
         
-        # Basic connectivity test
-        if not self.test_basic_connectivity():
-            print("❌ Cannot connect to backend API. Stopping tests.")
-            return self.results
-        
-        # Priority 1 - Authentication & User Management
-        print("\n📋 Priority 1 - Authentication & User Management")
-        print("-" * 50)
-        self.test_register()
-        self.test_login()
-        self.test_get_current_user()
-        self.test_student_verification()
-        
-        # Priority 2 - Discounts
-        print("\n📋 Priority 2 - Discounts")  
-        print("-" * 50)
-        self.test_get_all_discounts()
-        self.test_filter_discounts_by_category()
-        self.test_search_discounts()
-        self.test_get_categories()
-        self.test_get_single_discount()
-        
-        # Priority 3 - Favorites
-        print("\n📋 Priority 3 - Favorites")
-        print("-" * 50)
-        self.test_get_user_favorites()
-        self.test_add_to_favorites()
-        self.test_remove_from_favorites()
-        
-        # Priority 4 - Gamification
-        print("\n📋 Priority 4 - Gamification")
-        print("-" * 50)
-        self.test_daily_check_in()
-        self.test_view_offer()
-        self.test_use_offer()
-        self.test_leaderboard()
-        
-        return self.results
+        if register_response.status_code == 200:
+            register_data = register_response.json()
+            if "user" in register_data and "token" in register_data:
+                results["register"]["status"] = "PASS"
+                results["register"]["details"] = f"User created successfully with token"
+                token = register_data["token"]
+                print(f"   ✅ Registration successful - Token received")
+            else:
+                results["register"]["details"] = f"Response missing user or token: {register_data}"
+                print(f"   ❌ Invalid response format")
+        elif register_response.status_code == 400:
+            # User might already exist, try to continue with login
+            results["register"]["status"] = "WARN"
+            results["register"]["details"] = f"User may already exist: {register_response.text}"
+            print(f"   ⚠️  User already exists (will test login)")
+            token = None
+        else:
+            results["register"]["details"] = f"Status {register_response.status_code}: {register_response.text}"
+            print(f"   ❌ Unexpected status: {register_response.status_code}")
+            token = None
+            
+    except Exception as e:
+        results["register"]["details"] = f"Request failed: {str(e)}"
+        print(f"   ❌ Request error: {e}")
+        token = None
     
-    def generate_summary(self):
-        """Generate test summary"""
-        passed = sum(1 for r in self.results if r['success'])
-        failed = len(self.results) - passed
-        
-        print("\n" + "=" * 80)
-        print(f"📊 TEST SUMMARY")
-        print("=" * 80)
-        print(f"Total Tests: {len(self.results)}")
-        print(f"✅ Passed: {passed}")
-        print(f"❌ Failed: {failed}")
-        print(f"Success Rate: {(passed/len(self.results)*100):.1f}%")
-        
-        if failed > 0:
-            print(f"\n❌ FAILED TESTS:")
-            print("-" * 40)
-            for result in self.results:
-                if not result['success']:
-                    print(f"  • {result['test']}: {result['message']}")
-        
-        print("\n✅ PASSED TESTS:")
-        print("-" * 40)
-        for result in self.results:
-            if result['success']:
-                print(f"  • {result['test']}: {result['message']}")
-        
-        return passed, failed
-
-def main():
-    """Run the backend API tests"""
-    tester = StudentDiscountAPITester()
-    results = tester.run_all_tests()
-    passed, failed = tester.generate_summary()
+    print()
+    print("2️⃣ Testing POST /api/auth/login")
+    print(f"   Logging in: {test_user['email']}")
     
-    # Save detailed results to file
-    with open('/app/backend_test_results.json', 'w') as f:
-        json.dump(results, f, indent=2, default=str)
+    try:
+        login_response = requests.post(
+            f"{BACKEND_URL}/auth/login",
+            json={
+                "email": test_user["email"],
+                "password": test_user["password"]
+            },
+            timeout=10
+        )
+        
+        print(f"   Status Code: {login_response.status_code}")
+        
+        if login_response.status_code == 200:
+            login_data = login_response.json()
+            if "user" in login_data and "token" in login_data:
+                results["login"]["status"] = "PASS"
+                results["login"]["details"] = f"Login successful with token"
+                token = login_data["token"]
+                user_data = login_data["user"]
+                print(f"   ✅ Login successful")
+                print(f"   User ID: {user_data.get('user_id')}")
+                print(f"   Email: {user_data.get('email')}")
+                print(f"   Name: {user_data.get('name')}")
+            else:
+                results["login"]["details"] = f"Response missing user or token: {login_data}"
+                print(f"   ❌ Invalid response format")
+                token = None
+        else:
+            results["login"]["details"] = f"Status {login_response.status_code}: {login_response.text}"
+            print(f"   ❌ Login failed: {login_response.status_code}")
+            token = None
+            
+    except Exception as e:
+        results["login"]["details"] = f"Request failed: {str(e)}"
+        print(f"   ❌ Request error: {e}")
+        token = None
     
-    print(f"\n📁 Detailed results saved to: /app/backend_test_results.json")
+    print()
+    print("3️⃣ Testing GET /api/discounts (no auth required)")
     
-    return failed == 0
+    try:
+        discounts_response = requests.get(
+            f"{BACKEND_URL}/discounts",
+            timeout=10
+        )
+        
+        print(f"   Status Code: {discounts_response.status_code}")
+        
+        if discounts_response.status_code == 200:
+            discounts_data = discounts_response.json()
+            if isinstance(discounts_data, list) and len(discounts_data) > 0:
+                results["discounts"]["status"] = "PASS"
+                results["discounts"]["details"] = f"Retrieved {len(discounts_data)} discounts"
+                print(f"   ✅ Retrieved {len(discounts_data)} discounts")
+                
+                # Show sample discount
+                sample_discount = discounts_data[0]
+                print(f"   Sample: {sample_discount.get('brand_name')} - {sample_discount.get('discount_percentage')}% off")
+                
+                # Count by categories
+                categories = {}
+                for discount in discounts_data:
+                    cat = discount.get('category', 'Unknown')
+                    categories[cat] = categories.get(cat, 0) + 1
+                
+                print(f"   Categories: {dict(categories)}")
+            else:
+                results["discounts"]["details"] = f"No discounts found or invalid format: {discounts_data}"
+                print(f"   ❌ No discounts found")
+        else:
+            results["discounts"]["details"] = f"Status {discounts_response.status_code}: {discounts_response.text}"
+            print(f"   ❌ Failed: {discounts_response.status_code}")
+            
+    except Exception as e:
+        results["discounts"]["details"] = f"Request failed: {str(e)}"
+        print(f"   ❌ Request error: {e}")
+    
+    print()
+    print("=" * 50)
+    print("📊 SUMMARY:")
+    print("=" * 50)
+    
+    passed = 0
+    warned = 0
+    failed = 0
+    
+    for endpoint, result in results.items():
+        status = result["status"]
+        details = result["details"]
+        
+        if status == "PASS":
+            print(f"✅ {endpoint.upper()}: WORKING - {details}")
+            passed += 1
+        elif status == "WARN":
+            print(f"⚠️  {endpoint.upper()}: WARNING - {details}")
+            warned += 1
+        else:
+            print(f"❌ {endpoint.upper()}: FAILED - {details}")
+            failed += 1
+    
+    print()
+    print(f"Results: {passed} passed, {warned} warnings, {failed} failed")
+    
+    if failed == 0:
+        print("🎉 All critical endpoints are working!")
+        return True
+    else:
+        print("🚨 Some endpoints have issues that need attention")
+        return False
 
 if __name__ == "__main__":
-    success = main()
-    exit(0 if success else 1)
+    success = test_auth_endpoints()
+    sys.exit(0 if success else 1)

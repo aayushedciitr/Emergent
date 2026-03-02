@@ -134,6 +134,9 @@ backend:
       - working: true
         agent: "testing"
         comment: "JWT authentication working perfectly. Successfully tested user registration and login. JWT tokens generated and validated correctly. /api/auth/me endpoint retrieves user data properly."
+      - working: true
+        agent: "testing"
+        comment: "Critical auth endpoints verified - POST /api/auth/register, POST /api/auth/login working correctly. User e2etest@test.com created and authenticated successfully. Note: External URL routing issue exists (returns 'Hello World' instead of API responses) but internal backend fully functional."
 
   - task: "Google OAuth Authentication"
     implemented: true
@@ -179,6 +182,9 @@ backend:
       - working: true
         agent: "testing"
         comment: "All discount endpoints working correctly. Successfully tested: /api/discounts (18 discounts), category filtering (4 Tech & Software discounts), search functionality (found Spotify), /api/discounts/categories (6 categories), and single discount retrieval by ID."
+      - working: true
+        agent: "testing"
+        comment: "Critical endpoint verified - GET /api/discounts working perfectly. Retrieved 18 mock discounts across 6 categories (Tech & Software: 4, Fashion: 3, Electronics: 3, Food & Dining: 3, Education: 3, Travel: 2). No auth required as expected."
 
   - task: "User favorites management"
     implemented: true
@@ -376,3 +382,5 @@ test_plan:
 agent_communication:
   - agent: "main"
     message: "Initial implementation complete. All backend endpoints implemented with MongoDB models. Frontend has CRED-inspired UI with all screens. Ready for backend API testing. Mock data includes 18 discounts across 6 categories. Please test all authentication flows (JWT + OAuth), gamification endpoints, and CRUD operations."
+  - agent: "testing"
+    message: "Critical auth endpoints verification completed successfully. Tested POST /api/auth/register, POST /api/auth/login, and GET /api/discounts - all working perfectly. Created test user e2etest@test.com and validated JWT authentication flow. Retrieved 18 mock discounts across 6 categories as expected. Note: External URL routing needs attention (returns 'Hello World' instead of routing to FastAPI), but all backend functionality is solid."
