@@ -182,7 +182,7 @@ async def initialize_mock_data():
         {
             "discount_id": f"discount_{uuid.uuid4().hex[:12]}",
             "brand_name": "Adobe Creative Cloud",
-            "brand_logo": "https://cdn-icons-png.flaticon.com/512/5968/5968520.png",
+            "brand_logo": "https://logo.clearbit.com/adobe.com",
             "category": "Tech & Software",
             "discount_percentage": 60,
             "description": "Get 60% off on Adobe Creative Cloud All Apps plan for students",
@@ -196,7 +196,7 @@ async def initialize_mock_data():
         {
             "discount_id": f"discount_{uuid.uuid4().hex[:12]}",
             "brand_name": "Spotify Premium",
-            "brand_logo": "https://cdn-icons-png.flaticon.com/512/2111/2111624.png",
+            "brand_logo": "https://logo.clearbit.com/spotify.com",
             "category": "Tech & Software",
             "discount_percentage": 50,
             "description": "Spotify Premium for Students at 50% off",
@@ -210,7 +210,7 @@ async def initialize_mock_data():
         {
             "discount_id": f"discount_{uuid.uuid4().hex[:12]}",
             "brand_name": "Microsoft Office 365",
-            "brand_logo": "https://cdn-icons-png.flaticon.com/512/732/732221.png",
+            "brand_logo": "https://logo.clearbit.com/microsoft.com",
             "category": "Tech & Software",
             "discount_percentage": 100,
             "description": "Free Microsoft Office 365 for students with valid .edu email",
@@ -224,7 +224,7 @@ async def initialize_mock_data():
         {
             "discount_id": f"discount_{uuid.uuid4().hex[:12]}",
             "brand_name": "Notion",
-            "brand_logo": "https://cdn-icons-png.flaticon.com/512/5968/5968885.png",
+            "brand_logo": "https://logo.clearbit.com/notion.so",
             "category": "Tech & Software",
             "discount_percentage": 100,
             "description": "Free Notion Personal Pro for students and educators",
@@ -239,7 +239,7 @@ async def initialize_mock_data():
         {
             "discount_id": f"discount_{uuid.uuid4().hex[:12]}",
             "brand_name": "Nike",
-            "brand_logo": "https://cdn-icons-png.flaticon.com/512/732/732084.png",
+            "brand_logo": "https://logo.clearbit.com/nike.com",
             "category": "Fashion",
             "discount_percentage": 10,
             "description": "10% off on all Nike products for students",
@@ -253,7 +253,7 @@ async def initialize_mock_data():
         {
             "discount_id": f"discount_{uuid.uuid4().hex[:12]}",
             "brand_name": "Myntra",
-            "brand_logo": "https://cdn-icons-png.flaticon.com/512/825/825536.png",
+            "brand_logo": "https://logo.clearbit.com/myntra.com",
             "category": "Fashion",
             "discount_percentage": 20,
             "description": "Extra 20% off on student campus collection",
@@ -267,7 +267,7 @@ async def initialize_mock_data():
         {
             "discount_id": f"discount_{uuid.uuid4().hex[:12]}",
             "brand_name": "Adidas",
-            "brand_logo": "https://cdn-icons-png.flaticon.com/512/731/731962.png",
+            "brand_logo": "https://logo.clearbit.com/adidas.com",
             "category": "Fashion",
             "discount_percentage": 15,
             "description": "15% student discount on Adidas online store",
@@ -282,7 +282,7 @@ async def initialize_mock_data():
         {
             "discount_id": f"discount_{uuid.uuid4().hex[:12]}",
             "brand_name": "boAt",
-            "brand_logo": "https://cdn-icons-png.flaticon.com/512/3406/3406886.png",
+            "brand_logo": "https://logo.clearbit.com/boat-lifestyle.com",
             "category": "Electronics",
             "discount_percentage": 25,
             "description": "25% off on boAt audio products for students",
@@ -296,7 +296,7 @@ async def initialize_mock_data():
         {
             "discount_id": f"discount_{uuid.uuid4().hex[:12]}",
             "brand_name": "Apple",
-            "brand_logo": "https://cdn-icons-png.flaticon.com/512/731/731985.png",
+            "brand_logo": "https://logo.clearbit.com/apple.com",
             "category": "Electronics",
             "discount_percentage": 10,
             "description": "Student discount on Mac, iPad, and AppleCare+",
@@ -310,7 +310,7 @@ async def initialize_mock_data():
         {
             "discount_id": f"discount_{uuid.uuid4().hex[:12]}",
             "brand_name": "Samsung",
-            "brand_logo": "https://cdn-icons-png.flaticon.com/512/732/732176.png",
+            "brand_logo": "https://logo.clearbit.com/samsung.com",
             "category": "Electronics",
             "discount_percentage": 15,
             "description": "Student discount on Galaxy devices and accessories",
@@ -325,7 +325,7 @@ async def initialize_mock_data():
         {
             "discount_id": f"discount_{uuid.uuid4().hex[:12]}",
             "brand_name": "Zomato",
-            "brand_logo": "https://cdn-icons-png.flaticon.com/512/3039/3039359.png",
+            "brand_logo": "https://logo.clearbit.com/zomato.com",
             "category": "Food & Dining",
             "discount_percentage": 30,
             "description": "30% off on first 3 orders for students",
@@ -339,7 +339,7 @@ async def initialize_mock_data():
         {
             "discount_id": f"discount_{uuid.uuid4().hex[:12]}",
             "brand_name": "Swiggy",
-            "brand_logo": "https://cdn-icons-png.flaticon.com/512/5968/5968841.png",
+            "brand_logo": "https://logo.clearbit.com/swiggy.com",
             "category": "Food & Dining",
             "discount_percentage": 25,
             "description": "Flat 25% off for students on Swiggy",
@@ -353,7 +353,7 @@ async def initialize_mock_data():
         {
             "discount_id": f"discount_{uuid.uuid4().hex[:12]}",
             "brand_name": "Starbucks",
-            "brand_logo": "https://cdn-icons-png.flaticon.com/512/5977/5977575.png",
+            "brand_logo": "https://logo.clearbit.com/starbucks.com",
             "category": "Food & Dining",
             "discount_percentage": 15,
             "description": "15% off on all Starbucks beverages for students",
@@ -368,7 +368,7 @@ async def initialize_mock_data():
         {
             "discount_id": f"discount_{uuid.uuid4().hex[:12]}",
             "brand_name": "Coursera",
-            "brand_logo": "https://cdn-icons-png.flaticon.com/512/5968/5968875.png",
+            "brand_logo": "https://logo.clearbit.com/coursera.org",
             "category": "Education",
             "discount_percentage": 50,
             "description": "50% off on Coursera Plus for students",
@@ -382,7 +382,7 @@ async def initialize_mock_data():
         {
             "discount_id": f"discount_{uuid.uuid4().hex[:12]}",
             "brand_name": "Udemy",
-            "brand_logo": "https://cdn-icons-png.flaticon.com/512/5968/5968906.png",
+            "brand_logo": "https://logo.clearbit.com/udemy.com",
             "category": "Education",
             "discount_percentage": 85,
             "description": "Up to 85% off on select courses for students",
@@ -396,7 +396,7 @@ async def initialize_mock_data():
         {
             "discount_id": f"discount_{uuid.uuid4().hex[:12]}",
             "brand_name": "Skillshare",
-            "brand_logo": "https://cdn-icons-png.flaticon.com/512/5968/5968898.png",
+            "brand_logo": "https://logo.clearbit.com/skillshare.com",
             "category": "Education",
             "discount_percentage": 40,
             "description": "40% off annual Skillshare membership for students",
@@ -411,7 +411,7 @@ async def initialize_mock_data():
         {
             "discount_id": f"discount_{uuid.uuid4().hex[:12]}",
             "brand_name": "MakeMyTrip",
-            "brand_logo": "https://cdn-icons-png.flaticon.com/512/2933/2933245.png",
+            "brand_logo": "https://logo.clearbit.com/makemytrip.com",
             "category": "Travel",
             "discount_percentage": 20,
             "description": "Student discount on domestic flights and hotels",
@@ -425,7 +425,7 @@ async def initialize_mock_data():
         {
             "discount_id": f"discount_{uuid.uuid4().hex[:12]}",
             "brand_name": "Uber",
-            "brand_logo": "https://cdn-icons-png.flaticon.com/512/732/732200.png",
+            "brand_logo": "https://logo.clearbit.com/uber.com",
             "category": "Travel",
             "discount_percentage": 15,
             "description": "15% off on 5 Uber rides for students",

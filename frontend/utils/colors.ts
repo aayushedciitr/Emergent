@@ -1,12 +1,12 @@
-// CRED-inspired color palette
+// Payless orange color palette
 export const colors = {
   background: '#0D0D0D',
   surface: '#1A1A1A',
   surfaceLight: '#252525',
-  primary: '#6366F1',
-  primaryDark: '#4F46E5',
-  secondary: '#EC4899',
-  accent: '#8B5CF6',
+  primary: '#fbaf03',
+  primaryDark: '#e09902',
+  secondary: '#ff8c42',
+  accent: '#ffd23f',
   success: '#10B981',
   warning: '#F59E0B',
   error: '#EF4444',
@@ -14,10 +14,10 @@ export const colors = {
   textSecondary: '#A0A0A0',
   textMuted: '#6B6B6B',
   border: '#2A2A2A',
-  gradient1: ['#6366F1', '#8B5CF6'],
-  gradient2: ['#EC4899', '#F59E0B'],
-  gradient3: ['#8B5CF6', '#EC4899'],
-  glow: 'rgba(99, 102, 241, 0.3)',
+  gradient1: ['#fbaf03', '#ff8c42'],
+  gradient2: ['#ff8c42', '#ffd23f'],
+  gradient3: ['#fbaf03', '#ffd23f'],
+  glow: 'rgba(251, 175, 3, 0.3)',
 };
 
 export const shadows = {
