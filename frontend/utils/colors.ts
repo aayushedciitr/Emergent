@@ -14,9 +14,9 @@ export const colors = {
   textSecondary: '#A0A0A0',
   textMuted: '#6B6B6B',
   border: '#2A2A2A',
-  gradient1: ['#fbaf03', '#ff8c42'],
-  gradient2: ['#ff8c42', '#ffd23f'],
-  gradient3: ['#fbaf03', '#ffd23f'],
+  gradient1: ['#fbaf03', '#ff8c42'] as const,
+  gradient2: ['#ff8c42', '#ffd23f'] as const,
+  gradient3: ['#fbaf03', '#ffd23f'] as const,
   glow: 'rgba(251, 175, 3, 0.3)',
 };
 
