@@ -39,7 +39,7 @@
       "typedRoutes": true
     },
     "extra": {
-      "EXPO_PUBLIC_BACKEND_URL": ""
+      "EXPO_PUBLIC_BACKEND_URL": "https://edu-rewards-store.preview.emergentagent.com"
     }
   }
 }
