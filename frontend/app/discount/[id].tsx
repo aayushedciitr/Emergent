@@ -19,6 +19,7 @@ import axios from 'axios';
 import Constants from 'expo-constants';
 import * as Haptics from 'expo-haptics';
 import * as Clipboard from 'expo-clipboard';
+import { SvgUri } from 'react-native-svg';
 
 const BACKEND_URL = Constants.expoConfig?.extra?.EXPO_PUBLIC_BACKEND_URL || process.env.EXPO_PUBLIC_BACKEND_URL || 'https://edu-rewards-store.preview.emergentagent.com';
 
@@ -183,7 +184,15 @@ export default function DiscountDetailScreen() {
         <View style={styles.brandSection}>
           <View style={styles.logoContainer}>
             {discount.brand_logo.startsWith('http') ? (
-              <Image source={{ uri: discount.brand_logo }} style={styles.logo} />
+              discount.brand_logo.includes('.svg') || discount.brand_logo.includes('simpleicons') ? (
+                <SvgUri
+                  uri={discount.brand_logo}
+                  width={70}
+                  height={70}
+                />
+              ) : (
+                <Image source={{ uri: discount.brand_logo }} style={styles.logo} />
+              )
             ) : (
               <View style={styles.logoPlaceholder}>
                 <Ionicons name="pricetag" size={40} color={colors.primary} />

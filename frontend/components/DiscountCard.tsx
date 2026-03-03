@@ -4,6 +4,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
 import { colors, shadows } from '../utils/colors';
 import * as Haptics from 'expo-haptics';
+import { SvgUri } from 'react-native-svg';
 
 interface DiscountCardProps {
   discount: {
@@ -45,7 +46,15 @@ export default function DiscountCard({
         <View style={styles.header}>
           <View style={styles.logoContainer}>
             {discount.brand_logo.startsWith('http') ? (
-              <Image source={{ uri: discount.brand_logo }} style={styles.logo} />
+              discount.brand_logo.includes('.svg') || discount.brand_logo.includes('simpleicons') ? (
+                <SvgUri
+                  uri={discount.brand_logo}
+                  width={40}
+                  height={40}
+                />
+              ) : (
+                <Image source={{ uri: discount.brand_logo }} style={styles.logo} />
+              )
             ) : (
               <View style={styles.logoPlaceholder}>
                 <Ionicons name="pricetag" size={24} color={colors.primary} />
