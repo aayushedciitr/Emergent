@@ -182,7 +182,7 @@ async def initialize_mock_data():
         {
             "discount_id": f"discount_{uuid.uuid4().hex[:12]}",
             "brand_name": "Adobe Creative Cloud",
-            "brand_logo": "https://img.logo.dev/adobe.com?token=pk_X-NrP0JzQt2p7fe58hEF_A",
+            "brand_logo": "https://cdn.simpleicons.org/adobe/FF0000",
             "category": "Tech & Software",
             "discount_percentage": 100,
             "description": "Free Adobe CC Pro worth ₹20,000 for students",
@@ -196,7 +196,7 @@ async def initialize_mock_data():
         {
             "discount_id": f"discount_{uuid.uuid4().hex[:12]}",
             "brand_name": "Spotify Premium",
-            "brand_logo": "https://img.logo.dev/spotify.com?token=pk_X-NrP0JzQt2p7fe58hEF_A",
+            "brand_logo": "https://cdn.simpleicons.org/spotify/1DB954",
             "category": "Tech & Software",
             "discount_percentage": 50,
             "description": "Spotify Premium for Students at 50% off",
@@ -210,7 +210,7 @@ async def initialize_mock_data():
         {
             "discount_id": f"discount_{uuid.uuid4().hex[:12]}",
             "brand_name": "Microsoft Office 365",
-            "brand_logo": "https://img.logo.dev/microsoft.com?token=pk_X-NrP0JzQt2p7fe58hEF_A",
+            "brand_logo": "https://cdn.simpleicons.org/microsoft/5E5E5E",
             "category": "Tech & Software",
             "discount_percentage": 100,
             "description": "Free Microsoft Office 365 for students with valid .edu email",
@@ -224,7 +224,7 @@ async def initialize_mock_data():
         {
             "discount_id": f"discount_{uuid.uuid4().hex[:12]}",
             "brand_name": "Notion",
-            "brand_logo": "https://img.logo.dev/notion.so?token=pk_X-NrP0JzQt2p7fe58hEF_A",
+            "brand_logo": "https://cdn.simpleicons.org/notion/000000",
             "category": "Tech & Software",
             "discount_percentage": 100,
             "description": "Free Notion Personal Pro for students and educators",
@@ -239,7 +239,7 @@ async def initialize_mock_data():
         {
             "discount_id": f"discount_{uuid.uuid4().hex[:12]}",
             "brand_name": "Nike",
-            "brand_logo": "https://img.logo.dev/nike.com?token=pk_X-NrP0JzQt2p7fe58hEF_A",
+            "brand_logo": "https://cdn.simpleicons.org/nike/000000",
             "category": "Fashion",
             "discount_percentage": 10,
             "description": "10% off on all Nike products for students",
@@ -253,7 +253,7 @@ async def initialize_mock_data():
         {
             "discount_id": f"discount_{uuid.uuid4().hex[:12]}",
             "brand_name": "Myntra",
-            "brand_logo": "https://img.logo.dev/myntra.com?token=pk_X-NrP0JzQt2p7fe58hEF_A",
+            "brand_logo": "https://cdn.simpleicons.org/myntra/FF3F6C",
             "category": "Fashion",
             "discount_percentage": 20,
             "description": "Extra 20% off on student campus collection",
@@ -267,7 +267,7 @@ async def initialize_mock_data():
         {
             "discount_id": f"discount_{uuid.uuid4().hex[:12]}",
             "brand_name": "Adidas",
-            "brand_logo": "https://img.logo.dev/adidas.com?token=pk_X-NrP0JzQt2p7fe58hEF_A",
+            "brand_logo": "https://cdn.simpleicons.org/adidas/000000",
             "category": "Fashion",
             "discount_percentage": 15,
             "description": "15% student discount on Adidas online store",
@@ -282,7 +282,7 @@ async def initialize_mock_data():
         {
             "discount_id": f"discount_{uuid.uuid4().hex[:12]}",
             "brand_name": "boAt",
-            "brand_logo": "https://img.logo.dev/boat-lifestyle.com?token=pk_X-NrP0JzQt2p7fe58hEF_A",
+            "brand_logo": "https://cdn.simpleicons.org/boat/FF1D3B",
             "category": "Electronics",
             "discount_percentage": 25,
             "description": "25% off on boAt audio products for students",
@@ -296,7 +296,7 @@ async def initialize_mock_data():
         {
             "discount_id": f"discount_{uuid.uuid4().hex[:12]}",
             "brand_name": "Apple",
-            "brand_logo": "https://img.logo.dev/apple.com?token=pk_X-NrP0JzQt2p7fe58hEF_A",
+            "brand_logo": "https://cdn.simpleicons.org/apple/000000",
             "category": "Electronics",
             "discount_percentage": 10,
             "description": "Student discount on Mac, iPad, and AppleCare+",
@@ -310,7 +310,7 @@ async def initialize_mock_data():
         {
             "discount_id": f"discount_{uuid.uuid4().hex[:12]}",
             "brand_name": "Samsung",
-            "brand_logo": "https://img.logo.dev/samsung.com?token=pk_X-NrP0JzQt2p7fe58hEF_A",
+            "brand_logo": "https://cdn.simpleicons.org/samsung/1428A0",
             "category": "Electronics",
             "discount_percentage": 15,
             "description": "Student discount on Galaxy devices and accessories",
@@ -325,7 +325,7 @@ async def initialize_mock_data():
         {
             "discount_id": f"discount_{uuid.uuid4().hex[:12]}",
             "brand_name": "Zomato",
-            "brand_logo": "https://img.logo.dev/zomato.com?token=pk_X-NrP0JzQt2p7fe58hEF_A",
+            "brand_logo": "https://cdn.simpleicons.org/zomato/E23744",
             "category": "Food & Dining",
             "discount_percentage": 30,
             "description": "30% off on first 3 orders for students",
@@ -339,7 +339,7 @@ async def initialize_mock_data():
         {
             "discount_id": f"discount_{uuid.uuid4().hex[:12]}",
             "brand_name": "Swiggy",
-            "brand_logo": "https://img.logo.dev/swiggy.com?token=pk_X-NrP0JzQt2p7fe58hEF_A",
+            "brand_logo": "https://cdn.simpleicons.org/swiggy/FC8019",
             "category": "Food & Dining",
             "discount_percentage": 99,
             "description": "Swiggy One at ₹1 for students - Get free delivery and exclusive discounts",
@@ -353,7 +353,7 @@ async def initialize_mock_data():
         {
             "discount_id": f"discount_{uuid.uuid4().hex[:12]}",
             "brand_name": "Starbucks",
-            "brand_logo": "https://img.logo.dev/starbucks.com?token=pk_X-NrP0JzQt2p7fe58hEF_A",
+            "brand_logo": "https://cdn.simpleicons.org/starbucks/00704A",
             "category": "Food & Dining",
             "discount_percentage": 15,
             "description": "15% off on all Starbucks beverages for students",
@@ -368,7 +368,7 @@ async def initialize_mock_data():
         {
             "discount_id": f"discount_{uuid.uuid4().hex[:12]}",
             "brand_name": "Coursera",
-            "brand_logo": "https://img.logo.dev/coursera.org?token=pk_X-NrP0JzQt2p7fe58hEF_A",
+            "brand_logo": "https://cdn.simpleicons.org/coursera/0056D2",
             "category": "Education",
             "discount_percentage": 50,
             "description": "50% off on Coursera Plus for students",
@@ -382,7 +382,7 @@ async def initialize_mock_data():
         {
             "discount_id": f"discount_{uuid.uuid4().hex[:12]}",
             "brand_name": "Udemy",
-            "brand_logo": "https://img.logo.dev/udemy.com?token=pk_X-NrP0JzQt2p7fe58hEF_A",
+            "brand_logo": "https://cdn.simpleicons.org/udemy/A435F0",
             "category": "Education",
             "discount_percentage": 85,
             "description": "Up to 85% off on select courses for students",
@@ -396,7 +396,7 @@ async def initialize_mock_data():
         {
             "discount_id": f"discount_{uuid.uuid4().hex[:12]}",
             "brand_name": "Skillshare",
-            "brand_logo": "https://img.logo.dev/skillshare.com?token=pk_X-NrP0JzQt2p7fe58hEF_A",
+            "brand_logo": "https://cdn.simpleicons.org/skillshare/00A89F",
             "category": "Education",
             "discount_percentage": 40,
             "description": "40% off annual Skillshare membership for students",
@@ -411,7 +411,7 @@ async def initialize_mock_data():
         {
             "discount_id": f"discount_{uuid.uuid4().hex[:12]}",
             "brand_name": "MakeMyTrip",
-            "brand_logo": "https://img.logo.dev/makemytrip.com?token=pk_X-NrP0JzQt2p7fe58hEF_A",
+            "brand_logo": "https://cdn.simpleicons.org/makemytrip/E52D27",
             "category": "Travel",
             "discount_percentage": 20,
             "description": "Student discount on domestic flights and hotels",
@@ -425,7 +425,7 @@ async def initialize_mock_data():
         {
             "discount_id": f"discount_{uuid.uuid4().hex[:12]}",
             "brand_name": "Uber",
-            "brand_logo": "https://img.logo.dev/uber.com?token=pk_X-NrP0JzQt2p7fe58hEF_A",
+            "brand_logo": "https://cdn.simpleicons.org/uber/000000",
             "category": "Travel",
             "discount_percentage": 15,
             "description": "15% off on 5 Uber rides for students",
