@@ -147,6 +147,7 @@ export default function ExploreScreen() {
               styles.categoryText,
               !selectedCategory && styles.categoryTextActive,
             ]}
+            numberOfLines={1}
           >
             All
           </Text>
@@ -171,6 +172,7 @@ export default function ExploreScreen() {
                 styles.categoryText,
                 selectedCategory === category && styles.categoryTextActive,
               ]}
+              numberOfLines={1}
             >
               {category}
             </Text>
@@ -244,6 +246,7 @@ const styles = StyleSheet.create({
     marginRight: 12,
     borderWidth: 1,
     borderColor: colors.border,
+    flexShrink: 0,
   },
   categoryChipActive: {
     backgroundColor: colors.primary,
