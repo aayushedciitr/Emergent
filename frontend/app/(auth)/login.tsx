@@ -47,7 +47,7 @@ export default function LoginScreen() {
 
   const handleGoogleLogin = async () => {
     // REMINDER: DO NOT HARDCODE THE URL, OR ADD ANY FALLBACKS OR REDIRECT URLS, THIS BREAKS THE AUTH
-    const redirectUrl = `${typeof window !== 'undefined' ? window.location.origin : ''}/(tabs)/home`;
+    const redirectUrl = `${BACKEND_URL}/(tabs)/home`;
     const authUrl = `https://auth.emergentagent.com/?redirect=${encodeURIComponent(redirectUrl)}`;
     
     try {
